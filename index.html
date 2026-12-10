@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HookedBooks: Offline Novels — classics and original stories, no signal required</title>
+<meta name="description" content="A calm, offline reading app for Android. 25+ books, from classic novels to original short stories. No account, no ads.">
+<meta name="theme-color" content="#0E1512">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HookedBooks: Offline Novels">
+<meta property="og:description" content="25+ books, from classic novels to original short stories, bundled for offline reading. No account, no ads.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1512'/%3E%3Cpath d='M16 21h12c2.2 0 4 1.1 4 3v23c0-1.7-1.8-3-4-3H16zm32 0H36c-2.2 0-4 1.1-4 3v23c0-1.7 1.8-3 4-3h12z' fill='none' stroke='%23E3AE52' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "HookedBooks: Offline Novels",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Android",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.hookedbooks.app",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "A calm, offline reading app: 25+ books, including classic novels and HookedBooks Originals. No account, no ads."
+}
+</script>
+<style>
+  :root {
+    --night: #0E1512;
+    --night-2: #141F1A;
+    --night-3: #1B2822;
+    --paper: #F1EAD9;
+    --body: #D9D4C5;
+    --dim: #A6B1A6;
+    --brass: #E3AE52;
+    --brass-2: #F0C477;
+    --line: rgba(241, 234, 217, 0.14);
+    --cream: #F0E8D3;
+    --ink: #201D16;
+    --ink-soft: #6F6757;
+    --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+    --wrap: 1120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--brass); color: #1C1608; }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+    margin: 0;
+  }
+
+  h1 { font-size: clamp(2.75rem, 6.2vw, 4.9rem); font-weight: 350; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 380; }
+  h3 { font-size: 1.3rem; font-weight: 520; letter-spacing: -0.005em; line-height: 1.2; }
+
+  p { margin: 0; }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 40px);
+  }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    z-index: 100;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: top 0.2s ease;
+  }
+  .skip:focus { top: 12px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: var(--brass);
+    color: #1C1608;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .btn:hover { background: var(--brass-2); }
+  .btn svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--paper);
+    border-color: var(--line);
+    font-weight: 500;
+  }
+  .btn--ghost:hover { background: transparent; border-color: var(--dim); }
+
+  .btn--sm { padding: 9px 16px; font-size: 0.9rem; }
+
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(14, 21, 18, 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .head-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 72px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 460;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .brand svg { width: 23px; height: 23px; flex: none; color: var(--brass); }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 0.95rem;
+  }
+  .nav a { color: var(--dim); text-decoration: none; }
+  .nav a:hover { color: var(--paper); }
+  .nav a.btn { color: #1C1608; }
+  .nav a.btn:hover { color: #1C1608; }
+
+  main { display: block; }
+
+  section[id] { scroll-margin-top: 88px; }
+
+  .hero { padding-block: clamp(56px, 9vw, 112px) clamp(52px, 8vw, 96px); }
+  .hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+  .hero h1 { max-width: 15ch; }
+  .lede {
+    margin-top: 26px;
+    max-width: 46ch;
+    font-size: 1.13rem;
+    color: var(--body);
+  }
+  .hero-actions {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .fineprint {
+    margin-top: 18px;
+    font-size: 0.92rem;
+    color: var(--dim);
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .mode-switch {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--night-2);
+  }
+  .mode-switch button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--dim);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    padding: 7px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .mode-switch button:hover { color: var(--paper); }
+  .mode-switch button[aria-pressed="true"] {
+    background: var(--night-3);
+    color: var(--paper);
+  }
+
+  .phone {
+    --screen-bg: #121B16;
+    --screen-ink: #E6E0D0;
+    --screen-dim: #7E8C82;
+    position: relative;
+    width: min(320px, 78vw);
+    aspect-ratio: 9 / 19.2;
+    border-radius: 46px;
+    padding: 12px;
+    background: #0A100D;
+    border: 1px solid rgba(241, 234, 217, 0.22);
+    box-shadow: 0 26px 70px -26px rgba(0, 0, 0, 0.65);
+  }
+  .phone::before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(241, 234, 217, 0.16);
+    z-index: 2;
+  }
+  .phone[data-mode="day"] {
+    --screen-bg: #F7F0DF;
+    --screen-ink: #2B261B;
+    --screen-dim: #82775F;
+  }
+  .phone-screen {
+    position: relative;
+    height: 100%;
+    border-radius: 36px;
+    overflow: hidden;
+    background: var(--screen-bg);
+    color: var(--screen-ink);
+    display: flex;
+    flex-direction: column;
+    padding: 46px 20px 18px;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+  .reader-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    color: var(--screen-dim);
+    transition: color 0.45s ease;
+  }
+  .reader-page { flex: 1; margin-top: 26px; }
+  .chapter {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--screen-dim);
+    margin-bottom: 14px;
+    transition: color 0.45s ease;
+  }
+  .sample {
+    font-size: 1rem;
+    line-height: 1.68;
+    margin-bottom: 13px;
+  }
+  .sample:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 3em;
+    font-weight: 420;
+    float: left;
+    line-height: 0.82;
+    padding: 5px 8px 0 0;
+  }
+  .reader-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.68rem;
+    color: var(--screen-dim);
+    transition: color 0.45s ease;
+  }
+  .progress {
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(230, 224, 208, 0.18);
+    overflow: hidden;
+  }
+  .phone[data-mode="day"] .progress { background: rgba(43, 38, 27, 0.16); }
+  .progress i {
+    display: block;
+    height: 100%;
+    width: 12%;
+    background: var(--brass);
+    border-radius: 2px;
+  }
+
+  .library { padding-block: clamp(48px, 7vw, 84px); border-top: 1px solid var(--line); }
+  .library-in {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+  .library h2 { max-width: 14ch; }
+  .library .intro { margin-top: 18px; max-width: 40ch; color: var(--body); }
+
+  .catalogue { list-style: none; margin: 0; padding: 0; }
+  .cat-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 20px;
+    align-items: baseline;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-row:first-child { border-top: 1px solid var(--line); }
+  .cat-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 440;
+    letter-spacing: -0.005em;
+  }
+  .cat-author {
+    margin-left: 10px;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--dim);
+  }
+  .cat-genre {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--dim);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .cat-row--originals .cat-title { color: var(--brass); }
+  .cat-row--more {
+    border-bottom: 0;
+    padding-top: 18px;
+    color: var(--dim);
+    font-size: 0.92rem;
+    display: block;
+  }
+  .cat-row--more a {
+    color: var(--paper);
+    text-decoration-color: rgba(227, 174, 82, 0.6);
+    text-underline-offset: 4px;
+  }
+
+  .features { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+  .features h2 { max-width: 24ch; }
+  .features .intro { margin-top: 18px; max-width: 56ch; color: var(--body); }
+  .feature-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 48px);
+  }
+  .feature { border-top: 1px solid var(--line); padding-top: 22px; }
+  .feature h3 { max-width: 18ch; }
+  .feature p { margin-top: 12px; color: var(--body); font-size: 0.98rem; }
+  .feature ul {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    color: var(--body);
+    font-size: 0.98rem;
+  }
+  .feature li { position: relative; padding-left: 18px; }
+  .feature li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.66em;
+    width: 8px;
+    height: 1px;
+    background: var(--brass);
+  }
+
+  .originals { padding-block: clamp(56px, 8vw, 88px); border-top: 1px solid var(--line); }
+  .originals-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .originals .intro { margin-top: 18px; max-width: 46ch; color: var(--body); }
+  .original-facts { margin: 6px 0 0; }
+  .original-facts > div { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .original-facts > div:first-child { border-top: 1px solid var(--line); }
+  .original-facts dt {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 480;
+  }
+  .original-facts dd {
+    margin: 6px 0 0;
+    color: var(--dim);
+    font-size: 0.94rem;
+    max-width: 40ch;
+  }
+
+  .privacy { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+  .privacy-in {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .privacy .intro { margin-top: 18px; max-width: 42ch; color: var(--body); }
+  .privacy .btn { margin-top: 28px; }
+
+  .promise { list-style: none; margin: 0; padding: 0; }
+  .promise li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+  .promise li:first-child { border-top: 1px solid var(--line); }
+  .promise svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    margin-top: 0.3em;
+    color: var(--brass);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cta-band { background: var(--cream); color: var(--ink); padding-block: clamp(56px, 8vw, 96px); }
+  .cta-in {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cta-band h2 { max-width: 18ch; }
+  .cta-band p {
+    margin-top: 14px;
+    max-width: 44ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+  .cta-band .btn { background: var(--ink); color: var(--cream); }
+  .cta-band .btn:hover { background: #38332A; }
+
+  .site-foot {
+    border-top: 1px solid var(--line);
+    padding-block: 44px;
+    font-size: 0.9rem;
+    color: var(--dim);
+  }
+  .foot-in {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .foot-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--paper);
+  }
+  .foot-brand svg { width: 19px; height: 19px; color: var(--brass); }
+  .foot-note { margin-top: 10px; max-width: 38ch; }
+  .foot-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+  .foot-links a {
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.16s ease;
+  }
+  .foot-links a:hover { color: var(--paper); }
+  .foot-legal {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: rgba(166, 177, 166, 0.75);
+  }
+
+  @media (max-width: 960px) {
+    .hero-in,
+    .library-in,
+    .originals-in,
+    .privacy-in { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; gap: 30px; }
+    .library h2, .features h2 { max-width: none; }
+  }
+
+  @media (max-width: 720px) {
+    .head-in { height: 64px; }
+    .nav { gap: 18px; }
+    .nav a:not(.btn) { display: none; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+    .cat-row { grid-template-columns: 1fr; row-gap: 4px; }
+    .cat-genre { text-align: left; }
+    .cta-in { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="HookedBooks home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 6.4C10.5 5.2 8.4 4.4 5.5 4.4v13.2c2.9 0 5 .8 6.5 2 1.5-1.2 3.6-2 6.5-2V4.4c-2.9 0-5 .8-6.5 2z"/>
+        <path d="M12 6.4v13.2"/>
+      </svg>
+      HookedBooks
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#library">What's inside</a>
+      <a href="#features">Reading</a>
+      <a href="#privacy">Privacy</a>
+      <a class="btn btn--sm" href="https://play.google.com/store/apps/details?id=com.hookedbooks.app">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <h1>A quiet library,<br>even off the grid.</h1>
+        <p class="lede">HookedBooks bundles 25+ books into one calm Android app: classic novels and original short stories written for the app. Download once, then read on a plane, a train, or anywhere the signal drops.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.hookedbooks.app">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11-7.2a.8.8 0 0 0 0-1.4l-11-7.2A.8.8 0 0 0 7 4.8z"/></svg>
+            Get it on Google Play
+          </a>
+          <a class="btn btn--ghost" href="#library">See what's inside</a>
+        </div>
+        <p class="fineprint">No account. No ads. Just books.</p>
+      </div>
+
+      <div class="stage">
+        <div class="mode-switch" role="group" aria-label="Preview the reader theme">
+          <button type="button" data-mode="day" aria-pressed="false">Day</button>
+          <button type="button" data-mode="night" aria-pressed="true">Night</button>
+        </div>
+        <div class="phone" data-mode="night" aria-label="Preview of the HookedBooks reader">
+          <div class="phone-screen">
+            <div class="reader-top">
+              <span>Pride and Prejudice</span>
+              <span>12%</span>
+            </div>
+            <div class="reader-page">
+              <p class="chapter">Chapter I</p>
+              <p class="sample">It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.</p>
+              <p class="sample">However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters.</p>
+            </div>
+            <div class="reader-foot">
+              <span>Page 12</span>
+              <span class="progress" aria-hidden="true"><i></i></span>
+              <span>of 240</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="library" id="library">
+    <div class="wrap library-in">
+      <div>
+        <h2>25+ books already inside</h2>
+        <p class="intro">Clean, chaptered editions of public-domain classics, plus HookedBooks Originals written for this app. Mystery, science fiction, fantasy, horror, adventure, romance, and more.</p>
+      </div>
+      <ul class="catalogue" aria-label="Sample of the library">
+        <li class="cat-row">
+          <span><span class="cat-title">Pride and Prejudice</span><span class="cat-author">Jane Austen</span></span>
+          <span class="cat-genre">Romance</span>
+        </li>
+        <li class="cat-row">
+          <span><span class="cat-title">Dracula</span><span class="cat-author">Bram Stoker</span></span>
+          <span class="cat-genre">Horror</span>
+        </li>
+        <li class="cat-row">
+          <span><span class="cat-title">The Hound of the Baskervilles</span><span class="cat-author">Arthur Conan Doyle</span></span>
+          <span class="cat-genre">Mystery</span>
+        </li>
+        <li class="cat-row">
+          <span><span class="cat-title">Alice's Adventures in Wonderland</span><span class="cat-author">Lewis Carroll</span></span>
+          <span class="cat-genre">Fantasy</span>
+        </li>
+        <li class="cat-row">
+          <span><span class="cat-title">Treasure Island</span><span class="cat-author">Robert Louis Stevenson</span></span>
+          <span class="cat-genre">Adventure</span>
+        </li>
+        <li class="cat-row cat-row--originals">
+          <span><span class="cat-title">HookedBooks Originals</span><span class="cat-author">written for the app</span></span>
+          <span class="cat-genre">New</span>
+        </li>
+        <li class="cat-row--more">20+ more titles in the app, including science fiction, fantasy, and horror you can browse by genre or search by author.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <h2>Built to stay out of the way.</h2>
+      <p class="intro">No feed, no autoplay, no recommendations carousel. Open a book, read, close it. The app handles the rest.</p>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>Reading, your way</h3>
+          <ul>
+            <li>Turn pages with a tap, a swipe, or the volume keys.</li>
+            <li>Adjust font size, line spacing, background theme, and brightness.</li>
+            <li>Night mode keeps the page soft in the dark.</li>
+            <li>Jump to any chapter from the table of contents.</li>
+          </ul>
+        </article>
+        <article class="feature">
+          <h3>A shelf that remembers</h3>
+          <ul>
+            <li>Add books to your shelf and pick up exactly where you stopped.</li>
+            <li>Bookmark favorite pages and return to them anytime.</li>
+            <li>See your reading history and time spent reading.</li>
+            <li>Browse by genre or search by title, author, or genre.</li>
+          </ul>
+        </article>
+        <article class="feature">
+          <h3>Your own books, too</h3>
+          <ul>
+            <li>Import a TXT file up to 20 MB right from the shelf, added in version 1.1.0.</li>
+            <li>Switch between page mode and continuous scroll whenever you like.</li>
+            <li>Font, theme, bookmarks, and your place work in both modes.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="originals" id="originals">
+    <div class="wrap originals-in">
+      <div>
+        <h2>HookedBooks Originals</h2>
+        <p class="intro">Not every book on your shelf is a reprint. Originals are new short novels written for the app: complete stories in mystery, science fiction, fantasy, and horror, sized for one good evening.</p>
+      </div>
+      <dl class="original-facts">
+        <div>
+          <dt>New, not reprinted</dt>
+          <dd>Written for this app, not pulled from a public archive.</dd>
+        </div>
+        <div>
+          <dt>Finished in one sitting</dt>
+          <dd>Short novels, not the first chapter of something longer.</dd>
+        </div>
+        <div>
+          <dt>Included with the app</dt>
+          <dd>No separate purchase and no subscription.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="wrap privacy-in">
+      <div>
+        <h2>Private by default</h2>
+        <p class="intro">You shouldn't have to hand over an email address to read a book. HookedBooks doesn't ask for one, and the library works without a connection.</p>
+        <a class="btn btn--ghost" href="https://sites.google.com/view/hooked-books-privacy-policy/" target="_blank" rel="noopener">Read the privacy policy</a>
+      </div>
+      <ul class="promise">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7"/></svg>
+          No account, sign-up, or email needed.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7"/></svg>
+          No ads, and no data shared with third parties.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7"/></svg>
+          Your shelf, progress, and bookmarks stay on your device.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4 4L19 7"/></svg>
+          Only anonymous usage statistics are collected, to help improve the app.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-in">
+      <div>
+        <h2>Start with a classic tonight.</h2>
+        <p>Install once and the whole library goes with you: no signal, no sign-in, no interruptions.</p>
+      </div>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.hookedbooks.app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11-7.2a.8.8 0 0 0 0-1.4l-11-7.2A.8.8 0 0 0 7 4.8z"/></svg>
+        Get it on Google Play
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <span class="foot-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 6.4C10.5 5.2 8.4 4.4 5.5 4.4v13.2c2.9 0 5 .8 6.5 2 1.5-1.2 3.6-2 6.5-2V4.4c-2.9 0-5 .8-6.5 2z"/>
+            <path d="M12 6.4v13.2"/>
+          </svg>
+          HookedBooks
+        </span>
+        <p class="foot-note">An offline reading app for Android. Classics from the public domain, Originals written for the app.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://play.google.com/store/apps/details?id=com.hookedbooks.app">Google Play</a>
+        <a href="https://sites.google.com/view/hooked-books-privacy-policy/" target="_blank" rel="noopener">Privacy policy</a>
+        <a href="mailto:SantanaSwenson3101998kKy@gmail.com">Support</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; 2026 HookedBooks. All rights reserved.</span>
+      <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var phone = document.querySelector('.phone');
+    var buttons = document.querySelectorAll('.mode-switch button');
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        phone.setAttribute('data-mode', button.getAttribute('data-mode'));
+        buttons.forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
